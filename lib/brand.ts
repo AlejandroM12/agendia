@@ -11,10 +11,10 @@ export const brand = {
   description:
     "Agendia organiza tus turnos, recibe reservas online las 24 horas y avisa a tus clientes por vos. Pensada para profesionales independientes.",
   url: process.env.APP_URL ?? process.env.AUTH_URL ?? "http://localhost:3000",
-  contactEmail: process.env.CONTACT_EMAIL ?? "hola@atajolab.dev",
+  contactEmail: process.env.CONTACT_EMAIL ?? "contacto@atajolab.com.ar",
   maker: {
     name: "AtajoLab",
-    url: "https://atajolab.dev",
+    url: "https://atajolab.com.ar",
   },
 } as const;
 

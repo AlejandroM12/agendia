@@ -14,7 +14,7 @@ test("recorrido completo: registro → onboarding → agenda → reserva públic
   // 1. Landing: presenta el producto y lleva al registro.
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Tu agenda");
-  await expect(page.getByRole("link", { name: "AtajoLab" })).toHaveAttribute("href", "https://atajolab.dev");
+  await expect(page.getByRole("link", { name: "AtajoLab" })).toHaveAttribute("href", "https://atajolab.com.ar");
   await shot(page, "01-landing");
   await page.getByRole("link", { name: "Empezar gratis" }).first().click();
 
