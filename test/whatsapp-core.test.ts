@@ -95,7 +95,7 @@ describe("plantillas", () => {
       expect(body.text).toContain("{{4}}");
       expect(body.example.body_text[0]).toHaveLength(4);
       const buttons = (definition.components.find((c) => c.type === "BUTTONS") as { buttons: Array<{ type: string; url?: string }> }).buttons;
-      for (const button of buttons.filter((b) => b.type === "URL")) expect(button.url).toMatch(/^https:\/\/agendia\.atajolab\.dev\/(turno\/)?\{\{1\}\}$/);
+      for (const button of buttons.filter((b) => b.type === "URL")) expect(button.url).toMatch(/^https:\/\/agendia\.atajolab.com.ar\/(turno\/)?\{\{1\}\}$/);
     }
   });
 
