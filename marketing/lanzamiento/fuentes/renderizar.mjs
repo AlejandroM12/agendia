@@ -14,7 +14,7 @@ import QRCode from "qrcode";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const out = resolve(here, "..");
-const SITE = "https://agendia.atajolab.dev";
+const SITE = "https://agendia.atajolab.com.ar";
 
 const PIECES = [
   { id: "ig-01-problema", file: "instagram/01-problema.png", w: 1080, h: 1350 },

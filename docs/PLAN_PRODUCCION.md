@@ -1,4 +1,4 @@
-# Plan de salida a producción (agendia.atajolab.dev)
+# Plan de salida a producción (agendia.atajolab.com.ar)
 
 Decisión del titular (2026-11-20): llevar Agendia **directamente a producción**, con todo habilitado y cobros reales de Mercado Pago, sin entornos de prueba, túneles ni pilotos por organización. No hay clientes activos. Sin funcionalidades nuevas.
 

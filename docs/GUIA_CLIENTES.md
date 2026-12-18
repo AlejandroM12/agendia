@@ -3,7 +3,7 @@
 > Texto pensado para entregarle a quien contrata Agendia. Está escrito con **lo que el producto hace hoy**. Los avisos automáticos por WhatsApp figuran como «en preparación» hasta que estén operativos; cuando lo estén, se completa la sección 6.
 
 ## 1. Empezar en 10 minutos
-1. **Creá tu cuenta** en agendia.atajolab.dev con tu nombre, tu email y una contraseña. Tenés **14 días de prueba gratis**, sin tarjeta y sin cobros automáticos.
+1. **Creá tu cuenta** en agendia.atajolab.com.ar con tu nombre, tu email y una contraseña. Tenés **14 días de prueba gratis**, sin tarjeta y sin cobros automáticos.
 2. **Confirmá tu email** con el enlace que te llega.
 3. **Contanos cómo trabajás**: solo o con un equipo. Podés cambiarlo cuando quieras.
 4. **Cargá tus servicios** (nombre, duración y, si querés, precio) y **tus horarios** de atención.

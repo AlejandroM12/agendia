@@ -56,7 +56,7 @@ WHATSAPP_ENCRYPTION_KEY=<salida de: openssl rand -base64 32>
 ### 3.3 En Agendia (`/admin/negocios/<id>` → «WhatsApp automático»)
 1. **Guardar conexión**: cargar ID de la WABA, ID del número, token y secreto. Se guardan **cifrados**; el panel solo muestra los últimos 4 caracteres del token.
 2. **Token del webhook**: «Generar token». Se muestra **una sola vez**: copiarlo.
-3. En Meta → WhatsApp → Configuración → **Webhook**: URL de devolución `https://agendia.atajolab.dev/api/webhooks/whatsapp`, token de verificación = el del paso anterior; suscribirse al campo **`messages`**.
+3. En Meta → WhatsApp → Configuración → **Webhook**: URL de devolución `https://agendia.atajolab.com.ar/api/webhooks/whatsapp`, token de verificación = el del paso anterior; suscribirse al campo **`messages`**.
 4. **Validar conexión**: Agendia consulta a Meta con las credenciales del negocio y registra el estado, el nombre verificado y la calidad.
 5. **Crear/sincronizar plantillas**: Agendia crea en la WABA las 4 plantillas (confirmación, recordatorio, cancelación, reprogramación; categoría utilidad, idioma `es_AR`). **Meta las aprueba**: suele tardar de minutos a horas; volver a sincronizar hasta que figuren *Aprobadas*.
    - Meta rechaza plantillas con **demasiadas variables para su largo** (error 100/2388293). Las cuatro de Agendia ya llevan texto suficiente; si se cambia el texto, mantener esa proporción. Si Meta rechaza una, el panel indica **cuál** y el motivo exacto, y las demás se crean igual; volver a sincronizar solo crea las que faltan.

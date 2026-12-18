@@ -317,7 +317,7 @@ grep -q '^PUBLISH_TEAM_PLANS=' .env.production && sed -i 's/^PUBLISH_TEAM_PLANS=
 grep -E '^(PUBLISH_TEAM_PLANS|TEAM_FEATURES_PAUSED|TEAM_MODE_ENABLED|TEAM_ACCOUNTS_ENABLED|PRICE_[A-Z_]+)=' .env.production
 docker compose --env-file .env.production up -d web worker
 docker compose --env-file .env.production ps
-curl -fsS https://agendia.atajolab.dev/api/health
+curl -fsS https://agendia.atajolab.com.ar/api/health
 ```
 Verificación: la landing y `/precios` muestran Plan Profesional $9.900 y Plan Equipo $19.900, y las licencias $149.000 y $249.000; `/admin` dice «Publicación de los planes con equipo: ENCENDIDA» y no muestra discrepancias de precio (`plans.mensual = 9900`, `plans.equipo = 19900`).
 
@@ -327,7 +327,7 @@ Verificación: la landing y `/precios` muestran Plan Profesional $9.900 y Plan E
 1. Cuenta de Mercado Pago del titular (vendedor), con identidad verificada.
 2. En <https://www.mercadopago.com.ar/developers> → «Tus integraciones» → «Crear aplicación» (producto: pagos online; suscripciones y Checkout Pro).
 3. **Credenciales de prueba:** *Access Token* `TEST-…`. Dos **usuarios de prueba** (vendedor y comprador) y sus tarjetas de prueba.
-4. **Webhook** (en la aplicación → «Webhooks»): URL `https://agendia.atajolab.dev/api/webhooks/mercadopago`, temas `subscription_preapproval`, `subscription_authorized_payment` y `payment`. Copiar la **clave secreta** del webhook (no es el Access Token).
+4. **Webhook** (en la aplicación → «Webhooks»): URL `https://agendia.atajolab.com.ar/api/webhooks/mercadopago`, temas `subscription_preapproval`, `subscription_authorized_payment` y `payment`. Copiar la **clave secreta** del webhook (no es el Access Token).
 5. **Cargarlas en el servidor sin pegarlas en ningún chat:**
 ```sh
 set_env() { k="$1"; read -rsp "$k: " v; echo; if grep -q "^$k=" .env.production; then sed -i "s|^$k=.*|$k=$v|" .env.production; else echo "$k=$v" >> .env.production; fi; unset v; }

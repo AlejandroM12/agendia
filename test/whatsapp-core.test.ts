@@ -89,7 +89,7 @@ describe("plantillas", () => {
 
   it("cada plantilla se define en Meta como utilidad, en el idioma pedido, con sus variables de ejemplo y sus botones", () => {
     for (const kind of WHATSAPP_KINDS) {
-      const definition = metaTemplateDefinition(kind, "https://agendia.atajolab.dev/", "es_AR") as { name: string; category: string; language: string; components: Array<Record<string, unknown>> };
+      const definition = metaTemplateDefinition(kind, "https://agendia.atajolab.com.ar/", "es_AR") as { name: string; category: string; language: string; components: Array<Record<string, unknown>> };
       expect(definition).toMatchObject({ name: TEMPLATES[kind].name, category: "UTILITY", language: "es_AR" });
       const body = definition.components.find((c) => c.type === "BODY") as { text: string; example: { body_text: string[][] } };
       expect(body.text).toContain("{{4}}");

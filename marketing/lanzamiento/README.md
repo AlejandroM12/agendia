@@ -15,7 +15,7 @@ Textos para pegar: `instagram/caption.md` y `tiktok/caption.md`.
 
 ## Antes de publicar (checklist)
 
-- [ ] El enlace de la bio de ambos perfiles es `https://agendia.atajolab.dev` (de preferencia con `?utm_source=instagram&utm_medium=organico` / `?utm_source=tiktok&utm_medium=organico`).
+- [ ] El enlace de la bio de ambos perfiles es `https://agendia.atajolab.com.ar` (de preferencia con `?utm_source=instagram&utm_medium=organico` / `?utm_source=tiktok&utm_medium=organico`).
 - [ ] Las capturas muestran **datos de ejemplo** (negocios y personas ficticios): cada pieza lo aclara al pie. No las presentes como clientes reales.
 - [ ] No publiques testimonios ni cantidades de usuarios hasta tenerlos de verdad (y con permiso).
 - [ ] Las piezas no mencionan precios a propósito, para que no queden desactualizadas. Si agregás alguno, verificalo antes en `lib/brand.ts` y en `/admin` (hoy: Plan Profesional $14.000 por mes; Licencia independiente $199.000).
@@ -38,7 +38,7 @@ Decisiones de diseño:
 - **Interfaz real como protagonista.** Todas las pantallas son capturas de la aplicación real corriendo en un entorno local con datos de ejemplo; no hay maquetas inventadas.
 - **Identidad de Agendia:** papel cálido, verde pino y terracota, títulos en Fraunces y texto en Geist (los mismos de la aplicación y de la landing).
 - **Tres negocios ficticios con identidades distintas** (estética, barbería, kinesiología) en la pieza 2 de Instagram, para mostrar que cada profesional tiene su propia marca y no una plantilla común.
-- **Un QR real** en la pieza 2: apunta a `agendia.atajolab.dev`, así que se puede escanear desde la pantalla.
+- **Un QR real** en la pieza 2: apunta a `agendia.atajolab.com.ar`, así que se puede escanear desde la pantalla.
 - **TikTok no es un reescalado de Instagram:** otra composición, otros fondos (oscuro, claro y verde) y tipografía más grande. Los textos importantes están dentro de la zona segura (x 70–910 px, y 190–1440 px), lejos de los botones laterales y de la descripción de la interfaz de TikTok.
 - **Sin promesas de más:** no se mencionan recordatorios por WhatsApp, dominios propios, testimonios, métricas ni resultados garantizados. Lo que se dice (reservas online, página con logo y colores, enlace y QR, confirmación y recordatorio por email, clientes y turnos ordenados) existe hoy en el producto.
 
@@ -65,7 +65,7 @@ Agendia es una agenda online para profesionales independientes y pequeños negoc
 
 Sirve para peluquerías, barberías, estética, consultorios, psicología, kinesiología, clases particulares y cualquier trabajo que se organice con turnos.
 
-Probala gratis durante 14 días 👉 agendia.atajolab.dev (link en la bio).
+Probala gratis durante 14 días 👉 agendia.atajolab.com.ar (link en la bio).
 
 ¿Tenés dudas o querés que te contemos cómo empezar? Comentá «AGENDA» o escribinos por mensaje y te respondemos.
 
@@ -117,7 +117,7 @@ Son sugerencias para testear, no resultados garantizados.
 - **Presupuesto:** poco y parejo (por ejemplo, un monto diario bajo durante 7 a 10 días) y decidí con el **costo por registro**, no con los «me gusta».
 - **Medición:** hoy el sitio **no tiene Pixel de Meta ni eventos de conversión** (agregarlos es un cambio del producto y requiere la política de privacidad). Sin eso, medí con UTM y con los registros nuevos del panel de plataforma (`/admin`).
 - **Políticas:** no prometas resultados («vas a vender más»), no menciones atributos personales del público y mantené la aclaración de datos de ejemplo.
-- **Destino:** `https://agendia.atajolab.dev/registro` si querés que lleguen directo a crear la cuenta, o la landing si preferís que vean primero los dos planes.
+- **Destino:** `https://agendia.atajolab.com.ar/registro` si querés que lleguen directo a crear la cuenta, o la landing si preferís que vean primero los dos planes.
 
 ## Archivos fuente
 
@@ -126,7 +126,7 @@ fuentes/
   fonts.css                 Tipografías de la marca (Fraunces y Geist), incrustadas
   fonts/                    Archivos .woff2
   piezas/                   Una página HTML por pieza + base.css (sistema visual)
-    assets/qr.svg           QR a agendia.atajolab.dev (se genera al renderizar)
+    assets/qr.svg           QR a agendia.atajolab.com.ar (se genera al renderizar)
   capturas/                 Capturas reales del producto (PNG)
   demo/seed-demo.mjs        Carga tres negocios ficticios en una base LOCAL
   demo/capturar.mjs         Toma las capturas de la aplicación
@@ -140,9 +140,9 @@ Para una campaña nueva alcanza con copiar una pieza de `fuentes/piezas/`, cambi
 Solo para uso local: `seed-demo.mjs` se niega a correr contra una base que no sea `localhost`, y nada de esto toca producción.
 
 1. Base local en marcha (la del proyecto: `docker start agendia-postgres`) con las migraciones aplicadas (`npx prisma migrate deploy`) y el build de la aplicación hecho (`npm run build`).
-2. Servidor local con registro habilitado y la URL pública de la marca (así el panel muestra `agendia.atajolab.dev/...`):
+2. Servidor local con registro habilitado y la URL pública de la marca (así el panel muestra `agendia.atajolab.com.ar/...`):
    ```sh
-   ALLOW_REGISTRATION_WITHOUT_EMAIL=1 AUTH_URL=http://localhost:3100 APP_URL=https://agendia.atajolab.dev npx next start -p 3100
+   ALLOW_REGISTRATION_WITHOUT_EMAIL=1 AUTH_URL=http://localhost:3100 APP_URL=https://agendia.atajolab.com.ar npx next start -p 3100
    ```
 3. Datos de ejemplo (crea los tres negocios y los turnos de la estética; es idempotente):
    ```sh
