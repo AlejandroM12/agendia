@@ -30,7 +30,7 @@
 }
 
 {$DOMAIN} {
-	import agendia {$UPSTREAM:web:3000}
+	import agendia {$UPSTREAM:agendia-web-1:3000}
 }
 
 # Instalaciones independientes alojadas en este mismo servidor: un archivo
