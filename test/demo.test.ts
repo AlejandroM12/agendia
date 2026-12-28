@@ -8,7 +8,7 @@ import { createDemoWorkspace } from "@/modules/demo/workspace";
 import { processDueNotifications } from "@/modules/notifications/process";
 import { scanAccountNotices } from "@/modules/notifications/account-notices";
 import { renderWhatsappMessage, whatsappKindOf } from "@/modules/whatsapp/templates";
-import { addDays, todayInTz, zonedTimeToUtc } from "@/lib/time";
+import { addDays, todayInTz, weekdayOf, zonedTimeToUtc } from "@/lib/time";
 import { createSchedulableOrganization } from "./helpers";
 
 const created: string[] = [];
@@ -140,7 +140,9 @@ describe("los avisos de una demo nunca salen", () => {
   async function bookOnPublicPage(workspace: Awaited<ReturnType<typeof demo>>, email: string) {
     const organization = await db.organization.findUniqueOrThrow({ where: { id: workspace.organizationId } });
     const service = await db.service.findFirstOrThrow({ where: { organizationId: organization.id } });
-    const day = addDays(todayInTz(organization.timezone), 6);
+    // La demo atiende de lunes a sábado: si dentro de 6 días cae domingo, se reserva el lunes.
+    const sixDaysAhead = addDays(todayInTz(organization.timezone), 6);
+    const day = weekdayOf(sixDaysAhead) === 0 ? addDays(sixDaysAhead, 1) : sixDaysAhead;
     const startsAt = zonedTimeToUtc(day, 10 * 60 + 30, organization.timezone);
     const result = await createAppointment({
       organization,
