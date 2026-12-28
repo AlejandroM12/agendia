@@ -1,6 +1,6 @@
 import { expect, test, type Browser, type Page } from "@playwright/test";
 import sharp from "sharp";
-import { registerAndOnboard, sql } from "./helpers";
+import { dayTabName, registerAndOnboard, sql } from "./helpers";
 
 const TZ = "America/Argentina/Buenos_Aires";
 const shot = (page: Page, name: string) =>
@@ -82,7 +82,7 @@ test("reserva pública con equipo: elegir profesional, cualquiera, conflicto sin
   await expect(picker.getByRole("radio").nth(1)).toHaveAttribute("aria-checked", "true");
   const slots = guest.getByRole("radiogroup", { name: "Horario" }).getByRole("radio");
   await expect(slots.first()).toBeVisible();
-  await guest.getByRole("tab", { name: new RegExp(`${Number(tomorrow.slice(8))} de`) }).click();
+  await guest.getByRole("tab", { name: dayTabName(tomorrow) }).click();
   const slotLabel = (await slots.first().textContent())!.trim();
   await slots.first().click();
 
@@ -127,7 +127,7 @@ test("reserva pública con equipo: elegir profesional, cualquiera, conflicto sin
   // 5. El turno de Martín no le saca horarios al dueño: «cualquiera» muestra la unión.
   await guest.getByRole("button", { name: "Reservar otro turno" }).click();
   await guest.getByRole("radiogroup", { name: "Profesional" }).getByRole("radio").nth(2).click();
-  await guest.getByRole("tab", { name: new RegExp(`${Number(tomorrow.slice(8))} de`) }).click();
+  await guest.getByRole("tab", { name: dayTabName(tomorrow) }).click();
   await guest.getByRole("radiogroup", { name: "Horario" }).getByRole("radio").first().click();
   await guest.getByLabel("Nombre y apellido").fill("Lara Cualquiera");
   await guest.getByLabel("Email").fill(`lara-${Date.now()}@example.com`);
@@ -160,7 +160,7 @@ test("quien eligió un profesional lo conserva al reprogramar, y se informa si y
 
   await guest.goto(`/${t.slug}`);
   await guest.getByRole("radiogroup", { name: "Profesional" }).getByRole("radio").nth(1).click();
-  await guest.getByRole("tab", { name: new RegExp(`${Number(tomorrow.slice(8))} de`) }).click();
+  await guest.getByRole("tab", { name: dayTabName(tomorrow) }).click();
   await guest.getByRole("radiogroup", { name: "Horario" }).getByRole("radio").first().click();
   await guest.getByLabel("Nombre y apellido").fill("Rita Específica");
   await guest.getByLabel("Email").fill(`rita-${Date.now()}@example.com`);
@@ -172,7 +172,7 @@ test("quien eligió un profesional lo conserva al reprogramar, y se informa si y
 
   await guest.getByRole("button", { name: "Reprogramar" }).click();
   await expect(guest.getByText("Seguís con Martín: solo ves sus horarios.")).toBeVisible();
-  await guest.getByRole("tab", { name: new RegExp(`${Number(dayFromNow(2).slice(8))} de`) }).click();
+  await guest.getByRole("tab", { name: dayTabName(dayFromNow(2)) }).click();
   await guest.getByRole("radiogroup", { name: "Horario" }).getByRole("radio").nth(1).click();
   await guest.getByRole("button", { name: /^Pasar al/ }).click();
   await expect(guest.getByText("Listo, reprogramamos tu turno.")).toBeVisible();
@@ -210,7 +210,7 @@ test("con el modo equipo apagado la reserva pública es la de siempre, aunque ha
   // Ni paso de profesional ni mención de Martín.
   await expect(guest.getByRole("radiogroup", { name: "Profesional" })).toHaveCount(0);
   await expect(guest.getByText("Martín")).toHaveCount(0);
-  await guest.getByRole("tab", { name: new RegExp(`${Number(tomorrow.slice(8))} de`) }).click();
+  await guest.getByRole("tab", { name: dayTabName(tomorrow) }).click();
   await guest.getByRole("radiogroup", { name: "Horario" }).getByRole("radio").first().click();
   await guest.getByLabel("Nombre y apellido").fill("Sara Clásica");
   await guest.getByLabel("Email").fill(`sara-${Date.now()}@example.com`);

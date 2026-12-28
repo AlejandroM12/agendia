@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { resetRateLimits } from "./helpers";
+import { dayTabName, resetRateLimits } from "./helpers";
 
 const shot = (page: Page, name: string) =>
   page.screenshot({ path: `e2e/.artifacts/${test.info().project.name}-${name}.png`, fullPage: true });
@@ -86,7 +86,7 @@ test("recorrido completo: registro → onboarding → agenda → reserva públic
   const publicSlots = guest.getByRole("radiogroup", { name: "Horario" }).getByRole("radio");
   await expect(publicSlots.first()).toBeVisible();
   // Mañana: el horario del turno manual ya no debe ofrecerse.
-  await guest.getByRole("tab", { name: new RegExp(`${Number(tomorrow.slice(8))} de`) }).click();
+  await guest.getByRole("tab", { name: dayTabName(tomorrow) }).click();
   await expect(guest.getByRole("radio", { name: manualTime, exact: true })).toHaveCount(0);
   await shot(guest, "09-reserva-horarios");
 

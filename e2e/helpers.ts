@@ -40,3 +40,10 @@ export async function registerAndOnboard(page: Page, email: string, business: st
   await page.getByRole("button", { name: "Terminar y ver mi agenda" }).click();
   await expect(page).toHaveURL(/\/dashboard/);
 }
+
+/**
+ * Nombre accesible de la pestaña de un día del selector de horarios ("lunes 1
+ * de enero, 5 horarios libres"). El límite de palabra evita que el 1 coincida
+ * con el 31 cuando la semana cruza el fin de mes.
+ */
+export const dayTabName = (dateStr: string) => new RegExp(String.raw`\b${Number(dateStr.slice(8))} de`);
