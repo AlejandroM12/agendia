@@ -11,6 +11,7 @@ import { isStandalone } from "@/lib/deployment";
 import { onlinePaymentVisible } from "@/modules/billing/mercadopago";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/licencia" },
   title: offers.license,
   description: `${offers.license} de ${brand.name}: pago único, licencia de uso permanente, con instalación, configuración y ${licenseTerms.includedServiceMonths} meses de hosting, dominio y soporte incluidos.`,
 };

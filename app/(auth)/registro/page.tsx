@@ -9,7 +9,7 @@ import { teamPlansPublished } from "@/lib/features";
 import { parsePlanTier } from "@/lib/plans";
 import { getRegistrationStatus } from "@/modules/auth/registration";
 
-export const metadata: Metadata = { title: "Crear cuenta" };
+export const metadata: Metadata = { title: "Crear cuenta", alternates: { canonical: "/registro" } };
 export const instant = false;
 
 export default async function RegisterPage(props: PageProps<"/registro">) {

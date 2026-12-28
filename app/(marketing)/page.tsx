@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { connection } from "next/server";
 import { BellRing, CalendarDays, Clock, Link2, MessageCircle, Repeat, ShieldCheck, Smartphone, Users, type LucideIcon } from "lucide-react";
 import { LicensesSection, PricingCards } from "@/components/marketing/pricing-cards";
@@ -6,6 +7,8 @@ import { ButtonLink } from "@/components/ui/button-link";
 import { brand, trialPolicy } from "@/lib/brand";
 import { teamPlansPublished } from "@/lib/features";
 import { getFaqs } from "@/lib/faq";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const TEAM_AUDIENCES = [
   "Profesionales independientes", "Barberías", "Peluquerías", "Centros de estética", "Estudios de uñas",

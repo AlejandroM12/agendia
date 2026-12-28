@@ -5,6 +5,7 @@ import { brand } from "@/lib/brand";
 import { DEMO } from "@/modules/demo/policy";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/demo" },
   title: "Probá la demo",
   description: `Probá ${brand.name} en un minuto, sin registrarte: un negocio de ejemplo con agenda, profesionales, página de reservas y avisos por WhatsApp.`,
   robots: { index: true, follow: true },

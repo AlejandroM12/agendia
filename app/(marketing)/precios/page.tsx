@@ -5,6 +5,7 @@ import { brand, licenseRenewalText, offers, trialPolicy } from "@/lib/brand";
 import { teamPlansPublished } from "@/lib/features";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/precios" },
   title: "Precios",
   description: `Planes de ${brand.name}: ${trialPolicy.trialDays} días de prueba gratis, ${offers.monthly} mensual o ${offers.license} de pago único.`,
 };

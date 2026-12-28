@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { LoginForm } from "@/components/auth/login-form";
 import { safeCallbackPath } from "@/lib/safe-redirect";
 
-export const metadata: Metadata = { title: "Iniciar sesión" };
+export const metadata: Metadata = { title: "Iniciar sesión", alternates: { canonical: "/login" } };
 export const instant = false;
 
 const NOTICES: Record<string, { message: string; tone: "success" | "error" }> = {
