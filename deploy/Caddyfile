@@ -30,6 +30,8 @@
 }
 
 {$DOMAIN} {
+	# Nombre del contenedor y no «web»: en la red agendia-edge otros proyectos
+	# también publican un servicio «web» y Caddy podría resolver al equivocado.
 	import agendia {$UPSTREAM:agendia-web-1:3000}
 }
 
